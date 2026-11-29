@@ -1,0 +1,28 @@
+{
+  "agent_steps": 49938432,
+  "checkpoint": "../runs/2026-11-29-ppo-small/model.pt",
+  "date": "2026-11-29",
+  "env_version": 1,
+  "exp": "2026-11-29-ppo-small",
+  "git_commit": "4c5f043",
+  "greedy": false,
+  "matches": 100,
+  "trained_env_version": 1,
+  "vs_bot": {
+    "0": {
+      "draw": 0.0,
+      "loss": 0.0,
+      "win": 1.0
+    },
+    "1": {
+      "draw": 0.0,
+      "loss": 0.0,
+      "win": 1.0
+    },
+    "2": {
+      "draw": 0.0,
+      "loss": 0.0,
+      "win": 1.0
+    }
+  }
+}

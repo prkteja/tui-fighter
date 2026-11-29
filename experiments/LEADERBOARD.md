@@ -5,4 +5,4 @@ Ranked by win rate vs bot level 2, then 1, then 0 (full best-of-3 matches).
 
 | # | experiment | vs bot 2 | vs bot 1 | vs bot 0 | agent steps | matches | commit | date |
 |---|------------|---------:|---------:|---------:|------------:|--------:|--------|------|
-| - | (no results yet) | | | | | | | |
+| 1 | [2026-11-29-ppo-small](2026-11-29-ppo-small/) | 100% | 100% | 100% | 49.9M | 100 | 4c5f043 | 2026-11-29 |
