@@ -18,7 +18,8 @@ EMAIL="$(git log -1 --format=%ae)"
 if [[ "$EMAIL" != *users.noreply.github.com ]]; then
   echo "Commits will publish the author email: $EMAIL"
   echo "To hide it: git config user.email '<id>+$OWNER@users.noreply.github.com'"
-  echo "            git commit --amend --reset-author --no-edit   (Settings -> Emails shows the id)"
+  echo "            git rebase --root --exec 'git commit --amend --no-edit --reset-author'"
+  echo "  (GitHub Settings -> Emails shows your noreply address; only do this before the first push)"
   read -r -p "Continue with this email? [y/N] " ok
   [[ "$ok" == [yY]* ]] || exit 1
 fi
