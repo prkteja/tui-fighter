@@ -21,7 +21,7 @@ Read this file fully before starting.
 ## Setup on a new machine
 
 ```bash
-git clone https://github.com/<owner>/tui-fighter && cd tui-fighter
+git clone https://github.com/prkteja/tui-fighter && cd tui-fighter
 # Rust (https://rustup.rs) and Python >= 3.10
 python -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cu124   # pick your CUDA/ROCm build
