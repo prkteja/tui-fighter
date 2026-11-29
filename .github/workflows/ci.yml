@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p sf --release
+      - run: cargo build --release --bin sf
+
+  python-rl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r rl/requirements.txt
+          cd python && maturin develop --release
+      - name: Env tests
+        run: source .venv/bin/activate && pytest -q python/tests
+      - name: RL smoke test (train, evaluate)
+        run: |
+          source .venv/bin/activate
+          cd rl
+          python ppo.py --exp ci-smoke --total-steps 8192 --num-envs 16 --rollout 64 --log-every 1
+          python evaluate.py ../runs/ci-smoke/model.pt --matches 4 --out /tmp/eval.json
+          rm -rf ../experiments/ci-smoke
+      - name: Experiments + leaderboard up to date
+        run: source .venv/bin/activate && python rl/leaderboard.py --check
+      - name: No large or binary files committed
+        run: |
+          bad=$(git ls-files | grep -E '\.(pt|pth|ckpt|safetensors|npz|onnx)$' || true)
+          if [ -n "$bad" ]; then echo "checkpoints must go to releases: $bad"; exit 1; fi
+          big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 1024 {print $2}')
+          if [ -n "$big" ]; then echo "files over 1MB: $big"; exit 1; fi

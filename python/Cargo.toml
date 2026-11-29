@@ -1,0 +1,14 @@
+[package]
+name = "tui-fighter-py"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "tui_fighter"
+crate-type = ["cdylib"]
+
+[dependencies]
+sf = { path = ".." }
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+numpy = "0.30"

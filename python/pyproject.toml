@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tui-fighter"
+description = "Batched Python RL environment for the tui-fighter terminal fighting game"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "tui_fighter"
+features = ["pyo3/extension-module"]

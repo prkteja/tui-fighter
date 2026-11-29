@@ -1,0 +1,28 @@
+name: Experiment
+description: Propose or claim an RL experiment
+title: "[exp] "
+labels: ["experiment", "status: open"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis / goal
+      description: What do you want to learn or improve? How will we know it worked?
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Algorithm, key settings, starting checkpoint, baselines to compare against.
+    validations:
+      required: true
+  - type: input
+    id: compute
+    attributes:
+      label: Compute estimate
+      description: e.g. "1x RTX 4090, ~6h, 200M agent steps"
+  - type: markdown
+    attributes:
+      value: |
+        To claim: assign yourself, swap `status: open` for `status: in progress`, and comment with your machine/GPU and ETA. See AGENTS.md.

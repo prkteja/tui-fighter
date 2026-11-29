@@ -1,0 +1,22 @@
+name: Env change
+description: Change game dynamics, observations, actions, rewards or the bot (bumps ENV_VERSION)
+title: "[env] "
+labels: ["env-change", "status: open"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (what does it unblock for RL or gameplay?)
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on existing results
+      description: Everything on the leaderboard becomes incomparable after an ENV_VERSION bump. Is it worth it?

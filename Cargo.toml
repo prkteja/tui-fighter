@@ -1,0 +1,21 @@
+[workspace]
+members = [".", "python"]
+
+[package]
+name = "sf"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.29"
+
+[lib]
+name = "sf"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sf"
+path = "src/main.rs"
+
+[profile.release]
+debug = false

@@ -1,0 +1,11 @@
+/target
+/runs
+/.venv
+__pycache__/
+*.pt
+*.pth
+*.so
+.pytest_cache/
+# local art-reference files (third-party sprites; must not be published)
+sprite_samples.txt
+gen_samples.py
